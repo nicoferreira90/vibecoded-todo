@@ -1,0 +1,25 @@
+<div class="row space-between subtask" id="subtask-{{ subtask.id }}">
+  <div class="row gap">
+    <button
+      class="btn small"
+      hx-post="{{ url_for('tasks.toggle_subtask', subtask_id=subtask.id) }}"
+      hx-target="#subtask-{{ subtask.id }}"
+      hx-swap="outerHTML"
+      type="button"
+    >
+      {% if subtask.is_done %}Undo{% else %}Done{% endif %}
+    </button>
+    <span class="{{ 'strike' if subtask.is_done else '' }}">{{ subtask.title }}</span>
+  </div>
+  <button
+    class="btn danger small"
+    hx-post="{{ url_for('tasks.delete_subtask', subtask_id=subtask.id) }}"
+    hx-target="#subtask-{{ subtask.id }}"
+    hx-swap="delete"
+    type="button"
+  >
+    Delete
+  </button>
+</div>
+
+

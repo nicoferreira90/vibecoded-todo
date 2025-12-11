@@ -1,0 +1,123 @@
+:root {
+  --bg: #0b1020;
+  --panel: #121a33;
+  --text: #e8ecff;
+  --muted: #a8b0d9;
+  --border: #22305c;
+  --danger: #ff5c6c;
+  --warn: #ffcc66;
+  --success: #3ddc97;
+  --link: #9fb7ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 20% 0%, #16204a 0%, var(--bg) 60%);
+  color: var(--text);
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { width: min(1100px, 92vw); margin: 0 auto; }
+.site-header {
+  position: sticky; top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(11, 16, 32, 0.6);
+  border-bottom: 1px solid var(--border);
+}
+.header-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; }
+.brand a { font-weight: 800; letter-spacing: 0.2px; color: var(--text); }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; }
+.nav a { color: var(--muted); }
+.nav a:hover { color: var(--text); }
+.site-footer { padding: 28px 0 38px; color: var(--muted); }
+
+.page-header { padding: 22px 0 10px; }
+.page-header h1 { margin: 0 0 6px; font-size: 30px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+.pre { overflow: auto; white-space: pre-wrap; }
+
+.card {
+  background: rgba(18, 26, 51, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.card h2 { margin: 0 0 10px; font-size: 16px; color: var(--text); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 880px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; align-items: end; }
+}
+
+.form label { display: grid; gap: 6px; margin-bottom: 10px; color: var(--muted); font-size: 13px; }
+input, textarea, select {
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.6);
+  color: var(--text);
+  outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: rgba(159, 183, 255, 0.8); }
+.form-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(11, 16, 32, 0.5);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { border-color: rgba(159, 183, 255, 0.6); }
+.btn.primary { background: rgba(159, 183, 255, 0.2); border-color: rgba(159, 183, 255, 0.6); }
+.btn.danger { background: rgba(255, 92, 108, 0.12); border-color: rgba(255, 92, 108, 0.55); }
+.btn.small { padding: 6px 10px; border-radius: 10px; font-size: 12px; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px 8px; border-bottom: 1px solid rgba(34, 48, 92, 0.7); vertical-align: top; }
+.table th { text-align: left; color: var(--muted); font-size: 12px; font-weight: 600; }
+.right { text-align: right; }
+
+.pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.pill.warn { border-color: rgba(255, 204, 102, 0.55); color: var(--warn); }
+.pill.success { border-color: rgba(61, 220, 151, 0.55); color: var(--success); }
+.pill.danger { border-color: rgba(255, 92, 108, 0.55); color: var(--danger); }
+
+.list { margin: 0; padding-left: 18px; }
+.stack { display: grid; gap: 10px; }
+.row { display: flex; align-items: center; }
+.gap { gap: 10px; }
+.space-between { justify-content: space-between; }
+.strike { text-decoration: line-through; color: var(--muted); }
+
+.notice {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 12px;
+  margin: 12px 0;
+  background: rgba(18, 26, 51, 0.9);
+}
+.notice.success { border-color: rgba(61, 220, 151, 0.55); }
+.notice.danger { border-color: rgba(255, 92, 108, 0.55); }
+
+

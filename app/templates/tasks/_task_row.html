@@ -1,0 +1,22 @@
+<tr id="task-{{ task.id }}">
+  <td>
+    <a href="{{ url_for('tasks.detail', task_id=task.id) }}">{{ task.title }}</a>
+    {% if task.description %}<div class="muted small">{{ task.description }}</div>{% endif %}
+  </td>
+  <td>{% if task.due_date %}{{ task.due_date }}{% else %}<span class="muted">—</span>{% endif %}</td>
+  <td><span class="pill {{ 'warn' if task.priority == 'high' else '' }}">{{ task.priority }}</span></td>
+  <td><span class="pill {{ 'success' if task.status == 'done' else '' }}">{{ task.status }}</span></td>
+  <td class="right">
+    <button
+      class="btn danger"
+      hx-post="{{ url_for('tasks.delete_task', task_id=task.id) }}"
+      hx-target="#task-{{ task.id }}"
+      hx-swap="delete"
+      type="button"
+    >
+      Delete
+    </button>
+  </td>
+</tr>
+
+

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Tasks · Vibe TODO{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Tasks</h1>
+    <p class="muted">Create tasks, then drill into details and subtasks.</p>
+  </div>
+
+  <section class="card">
+    <h2>Create task</h2>
+    <form
+      class="form"
+      method="post"
+      action="{{ url_for('tasks.create_task') }}"
+      hx-post="{{ url_for('tasks.create_task') }}"
+      hx-target="#tasks-tbody"
+      hx-swap="afterbegin"
+    >
+      <div class="grid-2">
+        <label>
+          Title
+          <input name="title" required />
+        </label>
+        <label>
+          Due date
+          <input type="date" name="due_date" />
+        </label>
+      </div>
+      <label>
+        Description
+        <textarea name="description" rows="3"></textarea>
+      </label>
+      <div class="grid-3">
+        <label>
+          Priority
+          <select name="priority">
+            <option value="low">low</option>
+            <option value="medium" selected>medium</option>
+            <option value="high">high</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select name="status">
+            <option value="open" selected>open</option>
+            <option value="done">done</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Add</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>All tasks</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Due</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tasks-tbody">
+        {% for task in tasks %}
+          {% include "tasks/_task_row.html" %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}
+
+

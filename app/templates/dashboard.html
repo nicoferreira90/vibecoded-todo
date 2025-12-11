@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Vibe TODO{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p class="muted">A quick view of what needs attention.</p>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Overdue</h2>
+      {% if overdue %}
+        <ul class="list">
+          {% for t in overdue %}
+            <li><a href="{{ url_for('tasks.detail', task_id=t.id) }}">{{ t.title }}</a> <span class="pill danger">due {{ t.due_date }}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">Nothing overdue.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Due soon (7 days)</h2>
+      {% if due_soon %}
+        <ul class="list">
+          {% for t in due_soon %}
+            <li><a href="{{ url_for('tasks.detail', task_id=t.id) }}">{{ t.title }}</a> <span class="pill">due {{ t.due_date }}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No tasks due soon.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>High priority</h2>
+      {% if high_priority %}
+        <ul class="list">
+          {% for t in high_priority %}
+            <li><a href="{{ url_for('tasks.detail', task_id=t.id) }}">{{ t.title }}</a> <span class="pill warn">high</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No high-priority open tasks.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Open tasks</h2>
+      <p class="muted">{{ open_tasks | length }} open</p>
+      <p><a class="btn" href="{{ url_for('tasks.list_tasks') }}">Go to tasks</a></p>
+    </section>
+  </div>
+{% endblock %}
+
+

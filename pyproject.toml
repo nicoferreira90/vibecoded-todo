@@ -1,0 +1,17 @@
+[project]
+name = "vibe-todo"
+version = "0.1.0"
+description = "Flask + HTMX TODO app with tasks, subtasks, and JSON import/export."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "flask>=3.0.0,<4",
+  "sqlalchemy>=2.0.0,<3",
+  "alembic>=1.13.0,<2",
+  "pydantic>=2.6.0,<3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+

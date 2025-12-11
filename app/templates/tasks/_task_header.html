@@ -1,0 +1,29 @@
+<div class="page-header">
+  <div class="row space-between">
+    <div>
+      <h1>{{ task.title }}</h1>
+      <div class="row gap">
+        <span class="pill {{ 'warn' if task.priority == 'high' else '' }}">{{ task.priority }}</span>
+        <span class="pill {{ 'success' if task.status == 'done' else '' }}">{{ task.status }}</span>
+        {% if task.due_date %}
+          <span class="pill">due {{ task.due_date }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="row gap">
+      <a class="btn" href="{{ url_for('tasks.list_tasks') }}">Back</a>
+      <button
+        class="btn danger"
+        hx-post="{{ url_for('tasks.delete_task', task_id=task.id) }}"
+        hx-target="body"
+        hx-swap="none"
+        hx-on::after-request="window.location='{{ url_for('tasks.list_tasks') }}'"
+        type="button"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Vibe TODO{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <!-- HTMX (CDN). If you need offline/corp environments later, vendor this into /static. -->
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <div class="brand">
+          <a href="{{ url_for('dashboard.view') }}">Vibe TODO</a>
+        </div>
+        <nav class="nav">
+          <a href="{{ url_for('dashboard.view') }}">Dashboard</a>
+          <a href="{{ url_for('tasks.list_tasks') }}">Tasks</a>
+          <a href="{{ url_for('import_export.import_page') }}">Import</a>
+          <a href="{{ url_for('import_export.export_json') }}">Export</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small>Designed to expand: JSON import/export + future AI generation.</small>
+      </div>
+    </footer>
+  </body>
+</html>
+
+

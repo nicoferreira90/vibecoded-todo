@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} · Vibe TODO{% endblock %}
+
+{% block content %}
+  <div id="task-header">
+    {% include "tasks/_task_header.html" %}
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Edit</h2>
+      <form
+        class="form"
+        method="post"
+        action="{{ url_for('tasks.update_task', task_id=task.id) }}"
+        hx-post="{{ url_for('tasks.update_task', task_id=task.id) }}"
+        hx-target="#task-header"
+        hx-swap="outerHTML"
+      >
+        <label>
+          Title
+          <input name="title" value="{{ task.title }}" required />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="5">{{ task.description or "" }}</textarea>
+        </label>
+        <div class="grid-3">
+          <label>
+            Due date
+            <input type="date" name="due_date" value="{{ task.due_date.isoformat() if task.due_date else '' }}" />
+          </label>
+          <label>
+            Priority
+            <select name="priority">
+              <option value="low" {{ 'selected' if task.priority == 'low' else '' }}>low</option>
+              <option value="medium" {{ 'selected' if task.priority == 'medium' else '' }}>medium</option>
+              <option value="high" {{ 'selected' if task.priority == 'high' else '' }}>high</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select name="status">
+              <option value="open" {{ 'selected' if task.status == 'open' else '' }}>open</option>
+              <option value="done" {{ 'selected' if task.status == 'done' else '' }}>done</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Save</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Subtasks</h2>
+      <form
+        class="form"
+        method="post"
+        action="{{ url_for('tasks.create_subtask', task_id=task.id) }}"
+        hx-post="{{ url_for('tasks.create_subtask', task_id=task.id) }}"
+        hx-target="#subtasks"
+        hx-swap="beforeend"
+      >
+        <div class="grid-2">
+          <label>
+            Title
+            <input name="title" required />
+          </label>
+          <div class="form-actions">
+            <button class="btn" type="submit">Add subtask</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="subtasks" class="stack">
+        {% for subtask in task.subtasks %}
+          {% include "tasks/_subtask_row.html" %}
+        {% else %}
+          <p class="muted">No subtasks yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+{% endblock %}
+
+

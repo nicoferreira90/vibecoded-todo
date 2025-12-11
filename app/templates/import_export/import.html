@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Import · Vibe TODO{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <h1>Import JSON</h1>
+    <p class="muted">Paste JSON matching the v1 schema. This is the future “AI output” ingestion point.</p>
+  </div>
+
+  {% if imported_count is not none %}
+    <div class="notice success">Imported {{ imported_count }} task(s).</div>
+  {% endif %}
+
+  {% if errors %}
+    <div class="notice danger">
+      <h2>Validation errors</h2>
+      <pre class="pre">{% if errors is string %}{{ errors }}{% else %}{{ errors | tojson(indent=2) }}{% endif %}</pre>
+    </div>
+  {% endif %}
+
+  <section class="card">
+    <form class="form" method="post" action="{{ url_for('import_export.import_json') }}">
+      <label>
+        JSON
+        <textarea name="raw_json" rows="14" class="mono">{{ raw_json }}</textarea>
+      </label>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Import</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+
+
